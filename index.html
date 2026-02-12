@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentine ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#ffe6eb;
+  overflow-x:hidden;
+  text-align:center;
+}
+
+.card{
+  background:white;
+  margin:40px auto;
+  padding:20px;
+  max-width:420px;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(0,0,0,0.15);
+  position:relative;
+  z-index:2;
+}
+
+.gallery img{
+  width:45%;
+  margin:5px;
+  border-radius:12px;
+}
+
+button{
+  padding:10px 16px;
+  margin:6px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.yes{background:#ff4d6d;color:white;}
+.no{background:#ccc;}
+
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{ transform:translateY(110vh); }
+}
+
+#secret{
+  display:none;
+  font-size:22px;
+  margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="I Thought I Saw Your Face Today.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<h2>Happy Valentines twin ❤️</h2>
+
+<div class="gallery">
+<img src="twin.jpg">
+<img src="twin 2.jpg">
+<img src="twin 3.jpg">
+<img src="twin 4.jpg">
+</div>
+
+<br>
+<button onclick="playMusic()">Play Music 🎵</button>
+
+<p>Mommy will you be my Valentine? 🙂</p>
+
+<button class="yes" onclick="yes()">Yes 💖</button> <button class="no" onclick="no()">No 😢</button>
+
+<p id="reply"></p>
+
+<div id="secret">
+✨ Secret Message ✨<br>
+LOVE YOU MERI RAJKUMARI
+</div>
+
+</div>
+
+<script>
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(3+Math.random()*4)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},300);
+
+function playMusic(){
+ document.getElementById("music").play();
+}
+
+function yes(){
+ document.getElementById("reply").innerHTML="YAYAYAYAYAYY ❤️";
+ document.getElementById("secret").style.display="block";
+
+ for(let i=0;i<80;i++){
+   let c=document.createElement("div");
+   c.innerHTML="🎉";
+   c.style.position="fixed";
+   c.style.left=Math.random()*100+"vw";
+   c.style.top="-10px";
+   c.style.fontSize="20px";
+   c.style.animation="fall 3s linear";
+   document.body.appendChild(c);
+   setTimeout(()=>c.remove(),3000);
+ }
+}
+
+function no(){
+ document.getElementById("reply").innerHTML="nigga click yes";
+}
+</script>
+
+</body>
+</html>
